@@ -1,0 +1,196 @@
+{% extends "index.html" %}
+{% block content %}
+
+<!-- Bootstrap CDN (add if not already in index.html) -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+    body {
+    background: url("{{ url_for('static', filename='images/bg.png') }}") no-repeat center;
+    background-size: 140%;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    backdrop-filter: blur(3px);
+    background: rgba(0,0,0,0.2);
+}
+.login-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.login-card {
+    width: 1000px;
+    height: 600px;
+    border-radius: 25px;
+    overflow: hidden;
+    display: flex;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+/* LEFT IMAGE */
+.left-side {
+    width: 50%;
+    background: url("{{ url_for('static', filename='images/logo.png') }}") no-repeat center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-color: #FFFFFF;
+    
+}
+
+/* RIGHT PANEL */
+.right-side {
+    width: 50%;
+    background: #C9B59C;
+    color: rgb(11, 11, 11);
+    padding: 50px;
+    display: flex;
+    flex-direction: column;
+   
+    justify-content: center;
+}
+
+.form-control {
+    background: #dfd8d8;
+    border: none;
+    color: rgb(26, 25, 25);
+}
+
+.form-control::placeholder {
+    color: #aaa;
+}
+
+.small-text {
+    font-size: 13px;
+    color: #000000;
+}
+
+.popup {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background: red;
+    color: white;
+    padding: 10px;
+    display: none;
+}
+
+.modal-content {
+    padding: 30px;
+    background: #C9B59C;
+}
+
+
+
+
+
+</style>
+
+<div class="login-container">
+
+    <div class="login-card">
+
+
+
+    <!-- LEFT IMAGE -->
+    <div class="left-side"></div>
+
+    <!-- RIGHT FORM -->
+    <div class="right-side">
+
+        <h1 class="mb-3 text-center">Kape Tubong</h1>
+        <hr>
+        <h4 class="mb-4">
+            Login
+        </h4>
+
+        <!-- ALERTS -->
+        {% if register_success %}
+        <div class="alert alert-success">Account created successfully!</div>
+        {% endif %}
+
+        {% if register_error %}
+        <div class="alert alert-danger">Username already exists!</div>
+        {% endif %}
+
+        <form method="POST">
+            <label>Username</label>
+            <input class="form-control mb-3" type="text" name="username" placeholder="Enter Username">
+
+            <label>Password</label>
+            <input class="form-control mb-2" type="password" name="password" placeholder="Password">
+            <br>
+
+                    <button class="btn btn-dark w-100 mb-2" type="submit">Log In</button>
+
+                    <hr>
+
+                    <!-- Trigger Modal -->
+                    
+                    <div class="center-text small-text">
+                        Don't have an account?
+                        <a href="#" data-bs-toggle="modal" data-bs-target="#registerModal">Sign up</a>
+                    </div>
+                
+                </form>
+                </div>
+                
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ERROR POPUP -->
+<div class="popup" id="errorPopup">Invalid username or password</div>
+
+{% if error %}
+<script>
+let p = document.getElementById("errorPopup");
+p.style.display = "block";
+setTimeout(()=>p.style.display="none",3000);
+</script>
+{% endif %}
+
+
+
+<!-- REGISTER MODAL -->
+<div class="modal fade" id="registerModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+
+      <form method="POST" action="/register">
+        <div class="modal-header">
+          <h3 class="modal-title">Register</h3>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+
+        <div class="modal-body">
+          <label>Username</label>
+          <input class="form-control mb-3" type="text" name="username" placeholder="Enter Username">
+
+          <label>Password</label>
+          <input class="form-control mb-3" type="password" name="password" placeholder="Enter Password" required>
+        </div>
+
+        <div class="modal-footer">
+          <button type="submit" class="btn btn-dark">Register</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+{% endblock %}

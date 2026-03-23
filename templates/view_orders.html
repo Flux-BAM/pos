@@ -1,0 +1,34 @@
+{% extends "index.html" %}
+{% block content %}
+
+
+<h2>Orders List</h2>
+
+<table class="modern">
+    <tr>
+
+        <th>Name</th>
+        <th>Product</th>
+        <th>Quantity</th>
+        <th>Subtotal</th>
+        <th>Action</th>
+    </tr>
+
+    {% for o in orders %}
+    <tr>
+        
+        <td>{{ o.customer_name }}</td>
+        <td>{{ o.product_name }}</td>
+        <td>{{ o.quantity }}</td>
+        <td>{{ o.subtotal }}</td>
+        <td>
+        <form action="/done_order/{{ o.item_id }}" method="POST" onsubmit="return confirm('Mark this item as DONE?');">
+            <button class="done-btn">DONE</button>
+        </form>
+    </td>
+    </tr>
+    {% endfor %}
+</table>
+
+
+{% endblock %}

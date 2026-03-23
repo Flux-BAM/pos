@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>BrewInsight POS</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    {% if session.get('loggedin') %}
+    <div class="sidebar">
+        
+        <h1>Kape Tubong</h1>
+        <a href="/dashboard">Dashboard</a>
+        <a href="/orders">Order</a>
+        <a href="/view_orders">View Orders</a>
+        <a href="/inventory">Inventory</a>
+        <a href="/logout">Logout</a>
+        
+    </div>
+
+    
+    {% endif %}
+
+    <div class="content">
+        
+        {% block content %}{% endblock %}
+    </div>
+
+</div>
+
+</body>
+</html>

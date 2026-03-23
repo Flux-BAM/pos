@@ -1,0 +1,540 @@
+
+body {
+    background: #dddcdc;
+    color:#3e2723; 
+    font-family: 'Segoe UI', sans-serif;
+    margin:0;
+}
+
+.container {
+    display: flex;
+}
+
+/* navbar */
+
+
+
+/* Sidebar */
+.sidebar {
+    width: 220px;
+    background:#3e2723; 
+    color: #fff;
+    box-shadow: 4px 0 15px rgba(0,0,0,0.4);
+    padding: 20px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+
+}
+
+.sidebar h1{
+    color:#ffcc80;
+}
+
+.sidebar a{
+    display:block;
+    color:#ffffff;
+    text-decoration:none;
+    padding:10px 15px;
+    margin-top:8px;
+    border-radius:6px;
+    transition:0.2s;
+}
+
+
+
+.sidebar a:hover {
+    background: #6d4c41;
+    padding-left: 5px;
+}
+
+.user {
+    margin-top: 40px;
+    font-size: 14px;
+    color:#ffe0b2;
+}
+
+/* Content */
+.content {
+    flex: 1;
+    padding: 30px;
+}
+
+/* Center Login/Register */
+.center-box {
+    width: 350px;
+    margin: 100px auto;
+    padding: 30px;
+    background: gray;
+    border-radius: 5%;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+.center-box input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+.center-box button {
+    width: 30%;
+    padding: 10px;
+    background: black;
+    color: white;
+    border: none;
+}
+
+.create-btn {
+    display: block;
+    margin-top: 10px;
+}
+
+/* Dashboard */
+
+.charts {
+    display: flex;           
+    gap: 20px;              
+    flex-wrap: wrap;
+}
+
+
+.chart-card {
+    background:#ffffff;
+    height: 150%;
+    width: 45%;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+}
+
+.top-selling-card {
+    background:#ffffff;
+    height: 150%;
+    width: 45%;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+}
+
+.peak-hours {
+    background-color: #ffffff;
+    padding:20px;
+    border-radius:10px;
+    margin-top:20px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+}
+
+.card-row {
+    margin-bottom: 20px;
+}
+
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+
+
+/* POS */
+
+.card {
+display: grid;
+grid-template-columns: 2fr 1fr;
+gap: 20px;
+padding: 20px;
+}
+
+.products-grid{
+    
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px,1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.product-card{
+background:#fff8f0;
+padding:10px;
+border-radius:12px;
+text-align:center;
+box-shadow:0 5px 15px rgba(0,0,0,.2);
+cursor:pointer;
+transition:.2s;
+}
+
+
+.product-card h3{
+    color:#4e342e;
+
+}
+.product-card:hover{
+    transform: translateY(-5px) scale(1.03);
+}
+
+.product-card img{
+    width: 78%;
+    height: 160px;     
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.product-card input{
+    margin-top: 5px;
+    width: 70px;
+    text-align: center;
+}
+
+.add-order-btn{
+    background: #6f4e37; /* coffee colors */
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.add-order-btn:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    background: #5d4037;
+}
+
+.add-order-btn:active{
+    transform: scale(0.95);
+}
+
+
+.cancel-btn{
+    background: #b71c1c; /* coffee colors */
+    color: white;
+    border: none;
+    padding: 12px 35px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    transition: 0.3s ease;
+}
+
+.cancel-btn:hover{
+    transform: translateY(-3px) scale(1.05);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    background: linear-gradient(135deg, #961818, #fd3700);
+}
+
+
+.add-btn {
+    background: rgb(65, 19, 216);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.add-btn:hover {
+    background: rgb(65, 19, 216);
+    transform: scale(1.1);
+}
+
+.cart-card {
+    background: #3a3535;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 20px;
+    height: fit-content;
+}
+
+
+.cart-card button{
+margin:2px;
+padding:4px 8px;
+border:none;
+border-radius:4px;
+cursor:pointer;
+}
+
+.cart-card button:hover{
+opacity:0.8;
+}
+
+
+
+.submit-btn{
+width: 100%;
+padding: 12px;
+background: #6f4e37;
+border: none;
+color: white;
+font-size: 16px;
+border-radius: 6px;
+cursor: pointer;
+}
+
+.submit-btn:hover{
+background:#5d4037;
+}
+
+
+
+/* Inventory */
+table {
+    width: 100%;
+    background:#ffffff;
+    border-collapse: collapse;
+}
+
+th{
+    background:#6f4e37;
+    color:white;
+}
+
+
+th, td {
+    padding: 10px;
+    border: 1px solid #ddd;
+}
+
+.update{
+    background: rgb(150, 176, 2);
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.update:hover{
+    background: rgb(150, 176, 2);
+    transform: scale(1.1);
+}
+
+
+
+
+
+.stat-card {
+    background:#ffffff;
+    padding:20px;
+    border-radius:10px;
+    box-shadow:0 3px 12px rgba(0,0,0,0.1);
+    text-align: center;
+}
+
+
+.modern-table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #2d2f4a;
+    border-radius: 10px;
+}
+
+.modern-table th,
+.modern-table td {
+    padding: 12px;
+    text-align: center;
+}
+
+.modern-table tr:nth-child(even) {
+    background: #3a3d5c;
+}
+
+
+
+
+
+
+
+body{animation:fade .5s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+button{transition:.3s}
+button:hover{transform:scale(1.1)}
+
+table.modern{
+ border-radius:12px;
+ box-shadow:0 0 15px #ccc;
+}
+
+.card{
+ padding:20px;
+ box-shadow:0 0 15px #aaa;
+ border-radius:12px;
+}
+
+.popup{
+ display:none;
+ position:fixed;
+ top:20px;
+ right:20px;
+ background:red;
+ color:white;
+ padding:10px;
+ border-radius:8px;
+}
+
+.done-btn{
+    background: green;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.done-btn:hover{
+    background: darkgreen;
+    transform: scale(1.1);
+}
+
+
+
+
+
+/* ===== Modern Inputs ===== */
+input, select {
+    width: 70%;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    outline: none;
+    font-size: 14px;
+    transition: 0.3s;
+    background: #f9f9f9;
+}
+
+/* focus effect */
+input:focus, select:focus {
+    border-color: #6f4e37;
+    box-shadow: 0 0 8px rgba(111,78,55,0.4);
+    background: #fff;
+}
+
+/* for small inputs inside tables */
+table.modern input {
+    width: 80px;
+    text-align: center;
+}
+
+/* placeholder style */
+input::placeholder {
+    color: #aaa;
+    font-style: italic;
+}
+
+table.modern td {
+    text-align: center;
+}
+
+
+
+
+
+
+
+.categories{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:12px;
+margin-bottom:20px;
+}
+
+.categories button{
+padding:12px;
+border:none;
+border-radius:10px;
+background:#6f4e37;
+color:white;
+font-weight:bold;
+cursor:pointer;
+transition:0.2s;
+}
+
+.categories button:hover{
+transform:scale(1.05);
+background:#8b5e3c;
+}
+
+.products-grid{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:20px;
+}
+
+
+.popup-card{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,.5);
+display:none;
+align-items:center;
+justify-content:center;
+}
+
+.popup-content{
+background:rgb(213, 205, 205);
+padding:30px;
+border-radius:15px;
+width:300px;
+text-align:center;
+}
+
+.popup-content input{
+width:80px;
+padding:8px;
+margin:10px;
+}
+
+
+
+
+
+
+
+
+
+.pos-notification{
+position: fixed;
+top: 20px;
+right: 20px;
+background: #333;
+color: white;
+padding: 15px 20px;
+border-radius: 8px;
+font-size: 14px;
+opacity: 0;
+transform: translateY(-20px);
+transition: all 0.4s ease;
+z-index: 9999;
+}
+
+.pos-notification.show{
+opacity: 1;
+transform: translateY(0);
+}
+
+.pos-notification.success{
+background: #28a745;
+}
+
+.pos-notification.error{
+background: #dc3545;
+}

@@ -1,0 +1,379 @@
+{% extends "index.html" %}
+{% block content %}
+
+<h2>Order Page</h2>
+
+<div class="categories">
+
+<button onclick="showCategory('icedcoffee')">Iced Coffee</button>
+<button onclick="showCategory('icedlatte')">Iced Latte</button>
+<button onclick="showCategory('milktea')">Milktea</button>
+<button onclick="showCategory('creamyfloats')">Creamy Floats</button>
+<button onclick="showCategory('summerfloats')">Summer Floats</button>
+<button onclick="showCategory('lemonadetea')">Lemonade & Tea</button>
+<button onclick="showCategory('matchaseries')">Matcha Series</button>
+<button onclick="showCategory('hotcoffee')">Hot Coffee</button>
+<button onclick="showCategory('snacks')">Snacks</button>
+<br>
+<br>
+
+
+</div>
+
+<div class="card">
+
+<div class="products-grid">
+
+{% for p in products %}
+
+<div class="product-card"
+     data-category="{{p.category}}"
+     onclick="openProduct('{{p.id}}','{{p.name}}','{{p.price}}')">
+
+<img src="{{ url_for('static', filename='images/' ~ p.id ~ '.jpg') }}" class="product-img">
+
+<h4>{{p.name}}</h4>
+<p>₱{{p.price}}</p>
+
+</div>
+
+
+{% endfor %}
+
+</div>
+
+
+
+<div class="cart-card">
+
+<h3>Cart</h3>
+
+<label>Customer Name</label>
+<input type="text" id="customerName">
+
+<ul id="cartList"></ul>
+
+<h3>Total: ₱<span id="totalPrice">0</span></h3>
+
+<button class="submit-btn" onclick="submitOrder()">Place Order</button>
+
+</div>
+
+</div>
+
+
+
+<div id="productPopup" class="popup-card">
+
+<div class="popup-content">
+
+<h3 id="productName"></h3>
+
+<p id="productPrice"></p>
+
+
+<form method="POST" action="/orders">
+    
+
+
+<input type="hidden" name="product_id" id="productId">
+
+
+
+
+<button type="button" onclick="addToCart()" class="add-order-btn">Add to Cart</button>
+
+<br><br>
+
+<button type="button" onclick="closePopup()" class="cancel-btn">Cancel</button>
+
+</form>
+
+</div>
+
+</div>
+
+<div id="posNotification" class="pos-notification"></div>
+
+<script>
+
+const categories = {
+    icedcoffee: [
+        "americano",
+        "mocha",
+        "dirty matcha",
+        "caffe latte",
+        "cappuccino",
+        "dalgona",
+        "caramel macchiato"
+    ],
+    icedlatte: [
+        "blueberry latte",
+        "strawberry latte",
+        "green apple latte",
+        "choco latte"
+    
+    ],
+    
+    milktea: [
+    "cookies and cream",
+    "chocolate",
+    "matcha",
+    "taro",
+    "wintermelon",
+    "okinawa"
+
+],
+
+creamyfloats: [
+    "coffee float",
+    "chocolate float"
+],
+
+summerfloats: [
+    "blueberry float",
+    "vanilla coke float",
+    "strawberry float",
+    "green apple float"
+],
+
+lemonadetea: [
+    "cucumber lemonade",
+    "blue lemonade",
+    "lemon iced tea",
+    "red iced tea"
+],
+
+matchaseries: [
+    "matcha latte",
+    "matcha berry",
+    "blueberry matcha",
+    "matcha caramel",
+    "white chocolate matcha"
+],
+
+hotcoffee: [
+    "americanoh",
+    "caffe latteh",
+    "cappuccinoh",
+    "mochah",
+    "caramel macchiatoh",
+    "french vanilla latteh",
+],
+
+snacks: [
+    "tuna sandwich",
+    "ham and cheese sandwich",
+    "waffle",
+    "cookies",
+    "siomai",
+    "kikiam",
+    "lumpia",
+    "fries"
+]
+
+};
+
+function showCategory(cat){
+
+let products = document.querySelectorAll(".product-card");
+
+products.forEach(p => {
+
+if(p.dataset.category === cat){
+p.style.display = "block";
+}else{
+p.style.display = "none";
+}
+
+});
+
+}
+
+window.onload = function(){
+showCategory("icedcoffee");
+}
+
+function openProduct(id,name,price){
+
+document.getElementById("productPopup").style.display = "flex";
+
+document.getElementById("productName").innerText = name;
+document.getElementById("productPrice").innerText = "₱" + price;
+
+document.getElementById("productId").value = id;
+
+}
+
+function closePopup(){
+
+document.getElementById("productPopup").style.display = "none";
+
+}
+
+
+
+
+
+let cart = [];
+let total = 0;
+
+function addToCart(){
+
+let id = document.getElementById("productId").value;
+let name = document.getElementById("productName").innerText;
+let price = document.getElementById("productPrice").innerText.replace("₱","");
+let qty = 1;
+
+let subtotal = price * qty;
+
+cart.push({
+id:id,
+name:name,
+price:price,
+qty:qty,
+subtotal:subtotal
+});
+
+updateCart();
+
+closePopup();
+
+}
+
+
+
+function updateCart(){
+
+    
+
+let cartList = document.getElementById("cartList");
+cartList.innerHTML = "";
+
+total = 0;
+
+cart.forEach((item,index)=>{
+
+let li = document.createElement("li");
+
+li.innerHTML = `
+${item.name}
+
+<button onclick="decreaseQty(${index})">−</button>
+${item.qty}
+<button onclick="increaseQty(${index})">+</button>
+
+= ₱${item.subtotal}
+
+<button onclick="removeItem(${index})">❌</button>
+`;
+
+cartList.appendChild(li);
+
+total += item.subtotal;
+
+});
+
+document.getElementById("totalPrice").innerText = total;
+
+}
+
+
+
+
+
+function increaseQty(index){
+
+cart[index].qty++;
+
+cart[index].subtotal = cart[index].qty * cart[index].price;
+
+updateCart();
+
+}
+
+function decreaseQty(index){
+
+if(cart[index].qty > 1){
+
+cart[index].qty--;
+
+cart[index].subtotal = cart[index].qty * cart[index].price;
+
+updateCart();
+
+}
+
+}
+
+function removeItem(index){
+
+cart.splice(index,1);
+
+updateCart();
+
+}
+
+
+
+
+
+
+
+function showNotification(message,type){
+
+let notif = document.getElementById("posNotification");
+
+notif.innerText = message;
+notif.className = "pos-notification show " + type;
+
+setTimeout(()=>{
+notif.classList.remove("show");
+},3000);
+
+}
+
+
+
+function submitOrder(){
+
+if(cart.length === 0){
+showNotification("No products added to the order","error");
+return;
+}
+
+let customer = document.getElementById("customerName").value;
+
+if(customer.trim() === ""){
+showNotification("Please enter customer name","error");
+return;
+}
+
+fetch("/submit_order",{
+method:"POST",
+headers:{
+"Content-Type":"application/json"
+},
+body:JSON.stringify({
+customer:customer,
+cart:cart
+})
+})
+.then(res=>res.json())
+.then(data=>{
+showNotification("Order saved successfully","success");
+setTimeout(()=>location.reload(),1200);
+})
+.catch(error=>{
+console.log(error);
+showNotification("Server error","error");
+});
+
+}
+</script>
+
+
+
+
+
+{% endblock %}

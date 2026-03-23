@@ -1,0 +1,164 @@
+{% extends "index.html" %}
+{% block content %}
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<h1>Analytics Dashboard</h1>
+
+
+<div class="stats-grid">
+    <div class="stat-card">
+        <h3>Total Sales</h3>
+        <p>₱ {{ total_sales }}</p>
+    </div>
+</div>
+
+
+
+
+<div class="charts">
+
+<div class="chart-card">
+    <h2>Daily Sales Trend</h2>
+    <canvas id="salesChart" class="daily-charts"></canvas>
+
+    <script id="dailySalesData" type="application/json">
+{{ daily_sales | tojson }}
+</script>
+
+    <script>
+
+let dailyData = JSON.parse(
+document.getElementById("dailySalesData").textContent
+);
+
+let days = dailyData.map(d => {
+  const date = new Date(d.day);
+  return `${date.getDate()} ${date.toLocaleDateString('en-US', { month: 'short' })}`;
+});
+let totals = dailyData.map(d => d.total);
+
+new Chart(document.getElementById("salesChart"), {
+type: "line",
+data: {
+labels: days,
+datasets: [{
+label: "Daily Sales",
+data: totals,
+borderWidth: 3,
+tension: 0.3
+}]
+},
+options: {
+    responsive: true,
+    scales: {
+      x: {
+        type: 'category', 
+        grid: { display: false }
+      },
+      y: {
+        beginAtZero: true
+      }
+    }
+  }
+
+});
+
+</script>
+    
+</div>
+
+<br>
+
+
+
+
+
+
+<div class="top-selling-card">
+<h2>Top Selling Products</h2>
+<canvas id="productChart"></canvas>
+
+<script id="productSalesData" type="application/json">
+{{ product_data | tojson }}
+</script>
+
+
+
+<script>
+
+let productData = JSON.parse(
+document.getElementById("productSalesData").textContent
+);
+
+let productNames = productData.map(p => p.name);
+let productTotals = productData.map(p => p.total_sold);
+
+new Chart(document.getElementById("productChart"),{
+type:"bar",
+data:{
+labels:productNames,
+datasets:[{
+label:"Products Sold",
+data:productTotals,
+borderWidth:2
+}]
+}
+});
+
+</script>
+</div>
+
+</div>
+
+
+<br>
+
+
+
+
+
+<div class="peak-hours">
+    <h2>Peak Hours</h2>
+
+    <canvas id="peakChart"></canvas>
+
+
+    <input type="hidden" id="peakData" value='{{ peak_hours | tojson | safe }}'>
+<script>
+const rawData = document.getElementById("peakData").dataset.peak;
+const peakData = JSON.parse(document.getElementById("peakData").value);
+
+console.log("DATA:", peakData);
+
+const labels = peakData.map(item => item.hour + ":00");
+const data = peakData.map(item => item.total);
+
+new Chart(document.getElementById('peakChart'), {
+    type: 'bar',
+    data: {
+        labels: labels,
+        datasets: [{
+            label: 'Customer Per Hour',
+            data: data,
+            backgroundColor: '#6f4e37'
+        }]
+    },
+    options: {
+        scales: {
+            y: {
+                beginAtZero: true
+            }
+        }
+    }
+});
+</script>
+</div>
+
+
+
+
+
+
+
+{% endblock %}

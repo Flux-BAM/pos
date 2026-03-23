@@ -1,0 +1,26 @@
+{% extends "index.html" %}
+{% block content %}
+
+<h2>Inventory</h2>
+
+<div class="inventory-container">
+
+    <table class="modern">
+<tr><th>Name</th><th>Stock</th><th>Action</th></tr>
+{% for p in products %}
+<tr>
+<form method="POST">
+<td>{{p.name}}</td>
+<td><input name="stock" value="{{p.stock}}"></td>
+<td>
+<input type="hidden" name="product_id" value="{{p.id}}">
+<button class="update">Update</button>
+</td>
+</form>
+</tr>
+{% endfor %}
+</table>
+
+</div>
+
+{% endblock %}
